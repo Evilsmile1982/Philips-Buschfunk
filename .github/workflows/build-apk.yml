@@ -32,7 +32,7 @@ jobs:
           packages: platform-tools platforms;android-35 build-tools;35.0.0
 
       - name: APK bauen
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace
 
       - name: APK bereitstellen
         uses: actions/upload-artifact@v4
