@@ -22,16 +22,9 @@ body {
   color: white;
 }
 
-.page {
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-}
+.page { width: 100%; max-width: 500px; margin: 0 auto; }
 
-header {
-  text-align: center;
-  margin: 0 -10px 10px;
-}
+header { text-align: center; margin: 0 -10px 10px; }
 
 .banner {
   display: block;
@@ -86,23 +79,26 @@ header {
 }
 
 .buttons .button:nth-of-type(2) {
+  animation-name: vonRechts;
+  animation-delay: .16s;
+}
+
+.buttons .button:nth-of-type(3) {
   animation-name: vonLinksUnten;
   animation-delay: .20s;
 }
 
-.buttons .button:nth-of-type(3) {
+.buttons .button:nth-of-type(4) {
   animation-name: vonRechtsUnten;
   animation-delay: .20s;
 }
 
-.buttons .button:nth-of-type(4) {
+.buttons .button:nth-of-type(5) {
   animation-name: vonUnten;
   animation-delay: .28s;
 }
 
-.empty-slot {
-  min-height: 1px;
-}
+.empty-slot { min-height: 1px; }
 
 @keyframes titelEinfahren {
   0% { opacity: 0; transform: translateY(-100vh); }
@@ -278,6 +274,92 @@ header {
   text-align: center;
   color: #6d9dbb;
   font-size: 10px;
+}
+
+/* Grünes Sturm-frei-Fenster */
+.sturm-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  padding: 14px;
+  background: rgba(0,0,0,.86);
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.sturm-modal.open { display: flex; }
+
+.sturm-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+  border: 2px solid #20c56b;
+  border-radius: 17px;
+  background: #09251b;
+  box-shadow: 0 0 26px #20c56b55;
+}
+
+.sturm-box h2 {
+  margin: 0 0 8px;
+  color: #43e889;
+  text-align: center;
+  font-size: 24px;
+}
+
+.sturm-intro {
+  margin: 0 0 18px;
+  color: #d7ffe7;
+  text-align: center;
+  font-size: 15px;
+}
+
+.sturm-box h3 {
+  margin: 17px 0 9px;
+  color: #43e889;
+  font-size: 16px;
+}
+
+.sturm-info {
+  padding: 13px;
+  border: 1px dashed #3c9b68;
+  border-radius: 9px;
+  background: #061b13;
+  color: #d7ffe7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sturm-info strong { color: #43e889; }
+
+.sturm-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.sturm-actions button {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sturm-cancel { background: #33485b; color: white; }
+.sturm-prepare { background: #159447; color: white; }
+
+.sturm-note {
+  margin: 11px 0 0;
+  color: #a8cbb6;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
 }
 
 /* Dialogfenster */
@@ -457,7 +539,9 @@ header {
     <img src="chef_in_der_halle.png" alt="Chef in der Halle">
   </button>
 
-  <div class="empty-slot" aria-hidden="true"></div>
+  <button class="button" onclick="chefWeg()">
+    <img src="chef_ist_wieder_weg.png" alt="Chef ist wieder weg">
+  </button>
 
   <button class="button" onclick="pauseOeffnen('Kaffeepause')">
     <img src="kaffeepause.png" alt="Kaffeepause">
@@ -604,6 +688,36 @@ header {
   </div>
 </div>
 
+<!-- Chef ist wieder weg: Sturm frei -->
+<div class="sturm-modal" id="sturmFreiModal" role="dialog"
+     aria-modal="true" aria-labelledby="sturmTitel">
+  <div class="sturm-box">
+    <h2 id="sturmTitel">🟢 STURM FREI!</h2>
+    <p class="sturm-intro">Die Halle wurde verlassen.</p>
+
+    <h3>Wer soll die Meldung erhalten?</h3>
+    <div class="sturm-info">
+      Hier erscheinen später automatisch alle Kollegen, die du per Einladung
+      zum Philips Buschfunk hinzugefügt hast. Du kannst einen oder mehrere
+      Kollegen einzeln anhaken.
+      <br><br>
+      <strong>Niemand wird automatisch ausgewählt oder an alle angeschrieben.</strong>
+    </div>
+
+    <div class="sturm-actions">
+      <button class="sturm-cancel" type="button"
+              onclick="sturmFreiSchliessen()">Abbrechen</button>
+      <button class="sturm-prepare" type="button"
+              onclick="sturmFreiVorbereiten()">Meldung vorbereiten</button>
+    </div>
+    <p class="sturm-note">
+      Die Empfängerliste und der echte Versand werden später mit den
+      eingeladenen Mitarbeiterkonten verbunden. Diese Vorschau versendet
+      noch keine Nachricht.
+    </p>
+  </div>
+</div>
+
 <!-- Chef kommt -->
 <div class="chef-modal" id="chefKommtModal" role="dialog"
      aria-modal="true" aria-labelledby="chefModalTitel">
@@ -654,6 +768,24 @@ header {
 </div>
 
 <script>
+/* Chef ist wieder weg: Sturm frei */
+function chefWeg() {
+  document.getElementById("sturmFreiModal").classList.add("open");
+}
+
+function sturmFreiSchliessen() {
+  document.getElementById("sturmFreiModal").classList.remove("open");
+}
+
+function sturmFreiVorbereiten() {
+  alert(
+    "🟢 STURM FREI!\n\n" +
+    "Die Halle wurde verlassen.\n\n" +
+    "Die Empfängerliste wird später mit deinen eingeladenen Kollegen verbunden. " +
+    "Es wurde noch keine Nachricht versendet."
+  );
+}
+
 /* Chef kommt */
 function chefKommt() {
   document.getElementById("chefKommtModal").classList.add("open");
@@ -798,6 +930,10 @@ function pauseVorbereiten() {
 /* Dialogfenster durch Tippen auf den Hintergrund schließen */
 document.getElementById("chefKommtModal").addEventListener("click", function(event) {
   if (event.target === this) chefKommtSchliessen();
+});
+
+document.getElementById("sturmFreiModal").addEventListener("click", function(event) {
+  if (event.target === this) sturmFreiSchliessen();
 });
 
 document.getElementById("pauseModal").addEventListener("click", function(event) {
