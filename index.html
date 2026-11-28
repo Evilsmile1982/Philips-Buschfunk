@@ -31,7 +31,6 @@ body {
 header {
   text-align: center;
   margin: 0 -10px 10px;
-  overflow: visible;
 }
 
 .banner {
@@ -148,6 +147,7 @@ header {
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* Mitarbeiterbereich */
 .employee-section {
   margin-top: 7px;
   padding: 9px 11px;
@@ -181,6 +181,7 @@ header {
   font-weight: bold;
 }
 
+/* Status */
 .status-section { margin-top: 8px; }
 
 .status-title {
@@ -276,8 +277,8 @@ header {
   font-size: 10px;
 }
 
-/* Gemeinsame Gestaltung der Dialogfenster */
-.chef-modal, .coffee-modal {
+/* Dialogfenster */
+.chef-modal, .pause-modal {
   display: none;
   position: fixed;
   inset: 0;
@@ -289,9 +290,9 @@ header {
   justify-content: center;
 }
 
-.chef-modal.open, .coffee-modal.open { display: flex; }
+.chef-modal.open, .pause-modal.open { display: flex; }
 
-.chef-modal-box, .coffee-box {
+.chef-modal-box, .pause-box {
   width: 100%;
   max-width: 480px;
   max-height: 92vh;
@@ -303,14 +304,14 @@ header {
   box-shadow: 0 0 24px #00bfff44;
 }
 
-.chef-modal-box h2, .coffee-box h2 {
+.chef-modal-box h2, .pause-box h2 {
   margin: 0 0 8px;
   color: #22dfff;
   text-align: center;
   font-size: 22px;
 }
 
-.chef-modal-intro, .coffee-intro {
+.chef-modal-intro, .pause-intro {
   margin: 0 0 16px;
   color: #c4d6e6;
   text-align: center;
@@ -318,20 +319,20 @@ header {
   line-height: 1.4;
 }
 
-.chef-modal-box h3, .coffee-box h3 {
+.chef-modal-box h3, .pause-box h3 {
   margin: 17px 0 9px;
   color: #22dfff;
   font-size: 16px;
 }
 
-.chef-choice-list, .coffee-choice-list {
+.chef-choice-list, .pause-choice-list {
   display: grid;
   gap: 8px;
 }
 
 .chef-choice-list { grid-template-columns: 1fr 1fr; }
 
-.chef-choice, .coffee-choice {
+.chef-choice, .pause-choice {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -345,7 +346,7 @@ header {
   cursor: pointer;
 }
 
-.chef-choice input, .coffee-choice input {
+.chef-choice input, .pause-choice input {
   width: 19px;
   height: 19px;
   margin: 0;
@@ -353,7 +354,7 @@ header {
   flex-shrink: 0;
 }
 
-.recipient-info, .coffee-recipient-info {
+.recipient-info, .pause-info {
   padding: 13px;
   border: 1px dashed #52748d;
   border-radius: 9px;
@@ -363,15 +364,15 @@ header {
   line-height: 1.5;
 }
 
-.recipient-info strong, .coffee-recipient-info strong { color: #22dfff; }
+.recipient-info strong, .pause-info strong { color: #22dfff; }
 
-.chef-modal-actions, .coffee-actions {
+.chef-modal-actions, .pause-actions {
   display: flex;
   gap: 9px;
   margin-top: 19px;
 }
 
-.chef-modal-actions button, .coffee-actions button {
+.chef-modal-actions button, .pause-actions button {
   flex: 1;
   padding: 12px 8px;
   border: none;
@@ -381,17 +382,17 @@ header {
   cursor: pointer;
 }
 
-.chef-cancel, .coffee-cancel {
+.chef-cancel, .pause-cancel {
   background: #33485b;
   color: white;
 }
 
-.chef-next, .coffee-create {
+.chef-next, .pause-create {
   background: #087ab0;
   color: white;
 }
 
-.chef-modal-note {
+.chef-modal-note, .pause-note {
   margin: 11px 0 0;
   color: #91aabd;
   font-size: 11px;
@@ -399,7 +400,7 @@ header {
   text-align: center;
 }
 
-.coffee-field {
+.pause-field {
   width: 100%;
   min-height: 42px;
   margin-top: 8px;
@@ -411,11 +412,13 @@ header {
   font-size: 15px;
 }
 
-.coffee-hint {
-  margin: 7px 0 0;
-  color: #9fb6c9;
-  font-size: 12px;
-  line-height: 1.4;
+.fixed-place {
+  padding: 12px;
+  border: 1px solid #087ab0;
+  border-radius: 9px;
+  background: #102b46;
+  color: white;
+  font-size: 14px;
 }
 
 @media (max-height: 760px) {
@@ -424,7 +427,7 @@ header {
   .games { width: 42%; }
   .status-section { margin-top: 5px; }
   .photo-area { margin-top: 4px; }
-  .chef-modal, .coffee-modal { align-items: flex-start; }
+  .chef-modal, .pause-modal { align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -455,11 +458,11 @@ header {
     <img src="chef_ist_wieder_weg.png" alt="Chef ist wieder weg">
   </button>
 
-  <button class="button" onclick="pause('Kaffeepause')">
+  <button class="button" onclick="pauseOeffnen('Kaffeepause')">
     <img src="kaffeepause.png" alt="Kaffeepause">
   </button>
 
-  <button class="button" onclick="pause('Rauchpause')">
+  <button class="button" onclick="pauseOeffnen('Rauchpause')">
     <img src="rauchpause.png" alt="Rauchpause">
   </button>
 
@@ -513,80 +516,89 @@ header {
 </div>
 </div>
 
-<!-- Kaffeepause -->
-<div class="coffee-modal" id="coffeeModal" role="dialog"
-     aria-modal="true" aria-labelledby="coffeeTitle">
-  <div class="coffee-box">
-    <h2 id="coffeeTitle">☕ Kaffeepause planen</h2>
-    <p class="coffee-intro">Erstelle eine Einladung für deine Kollegen.</p>
+<!-- Gemeinsames Fenster für Kaffee- und Rauchpause -->
+<div class="pause-modal" id="pauseModal" role="dialog"
+     aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="pause-box">
+
+    <h2 id="pauseTitle">☕ Kaffeepause planen</h2>
+    <p class="pause-intro" id="pauseIntro">
+      Erstelle eine Einladung für deine Kollegen.
+    </p>
 
     <h3>1. Wann?</h3>
-    <div class="coffee-choice-list">
-      <label class="coffee-choice">
-        <input type="radio" name="coffeeWhen" value="Jetzt" checked
-               onchange="coffeeTimeToggle()">
+    <div class="pause-choice-list">
+      <label class="pause-choice">
+        <input type="radio" name="pauseWhen" value="Jetzt" checked
+               onchange="pauseTimeToggle()">
         Jetzt
       </label>
-      <label class="coffee-choice">
-        <input type="radio" name="coffeeWhen" value="Uhrzeit"
-               onchange="coffeeTimeToggle()">
+      <label class="pause-choice">
+        <input type="radio" name="pauseWhen" value="Uhrzeit"
+               onchange="pauseTimeToggle()">
         Andere Uhrzeit
       </label>
     </div>
 
-    <input class="coffee-field" id="coffeeTime" type="time"
+    <input class="pause-field" id="pauseTime" type="time"
            style="display:none">
 
-    <h3>2. Wo ist der Treffpunkt?</h3>
-    <div class="coffee-choice-list" id="coffeePlaces">
-      <label class="coffee-choice">
-        <input type="radio" name="coffeePlace" value="Raucherplatz draußen"
-               onchange="coffeePlaceToggle()">
-        Raucherplatz draußen
-      </label>
-      <label class="coffee-choice">
-        <input type="radio" name="coffeePlace" value="Kantine/Pausenraum"
-               onchange="coffeePlaceToggle()">
-        Kantine/Pausenraum
-      </label>
-      <label class="coffee-choice">
-        <input type="radio" name="coffeePlace" value="Kaffeeautomat/Messraum"
-               onchange="coffeePlaceToggle()">
-        Kaffeeautomat/Messraum
-      </label>
-      <label class="coffee-choice">
-        <input type="radio" name="coffeePlace" value="Eigener Treffpunkt"
-               onchange="coffeePlaceToggle()">
-        Frei zum selbst Ausfüllen
-      </label>
+    <div id="coffeePlaceSection">
+      <h3>2. Wo ist der Treffpunkt?</h3>
+      <div class="pause-choice-list">
+        <label class="pause-choice">
+          <input type="radio" name="coffeePlace"
+                 value="Raucherplatz draußen">
+          Raucherplatz draußen
+        </label>
+        <label class="pause-choice">
+          <input type="radio" name="coffeePlace"
+                 value="Kantine/Pausenraum">
+          Kantine/Pausenraum
+        </label>
+        <label class="pause-choice">
+          <input type="radio" name="coffeePlace"
+                 value="Kaffeeautomat/Messraum">
+          Kaffeeautomat/Messraum
+        </label>
+        <label class="pause-choice">
+          <input type="radio" name="coffeePlace"
+                 value="Eigener Treffpunkt" onchange="coffeePlaceToggle()">
+          Frei zum selbst Ausfüllen
+        </label>
+      </div>
+
+      <input class="pause-field" id="coffeeCustomPlace" type="text"
+             maxlength="80" placeholder="Eigenen Treffpunkt eingeben"
+             style="display:none">
     </div>
 
-    <input class="coffee-field" id="coffeeCustomPlace" type="text"
-           maxlength="80" placeholder="Eigenen Treffpunkt eingeben"
-           style="display:none">
+    <div id="smokePlaceSection" style="display:none">
+      <h3>2. Treffpunkt</h3>
+      <div class="fixed-place">🚬 Raucherplatz draußen</div>
+    </div>
 
-    <h3>3. Wen möchtest du einladen?</h3>
-    <div class="coffee-recipient-info">
-      Die Auswahl der registrierten Kollegen wird mit den Mitarbeiterkonten
-      verbunden, sobald die gemeinsame Anmeldung eingerichtet ist.
-      Es werden später nur ausdrücklich ausgewählte Kollegen eingeladen –
-      niemals automatisch alle.
+    <h3 id="pauseInviteHeading">3. Wen möchtest du einladen?</h3>
+    <div class="pause-info">
+      Hier erscheinen später alle registrierten Kollegen.
+      Du kannst einzelne oder mehrere Kollegen auswählen.
+      Es werden niemals automatisch alle eingeladen.
       <br><br>
       <strong>Du selbst bist als Ersteller automatisch dabei.</strong>
     </div>
 
-    <div class="coffee-actions">
-      <button class="coffee-cancel" type="button" onclick="coffeeClose()">
+    <div class="pause-actions">
+      <button class="pause-cancel" type="button" onclick="pauseSchliessen()">
         Abbrechen
       </button>
-      <button class="coffee-create" type="button" onclick="coffeeCreate()">
+      <button class="pause-create" type="button" onclick="pauseVorbereiten()">
         Einladung vorbereiten
       </button>
     </div>
 
-    <p class="chef-modal-note">
-      Dies ist zunächst die Eingabemaske. Noch werden keine Einladungen
-      versendet oder auf anderen Handys gespeichert.
+    <p class="pause-note">
+      Die Eingabemaske funktioniert bereits. Einladungen und Antworten
+      werden später mit der gemeinsamen Datenbank verbunden.
     </p>
   </div>
 </div>
@@ -668,24 +680,53 @@ function chefKommtWeiter() {
   );
 }
 
-/* Kaffeepause */
-function pause(art) {
-  if (art === "Kaffeepause") {
-    document.getElementById("coffeeModal").classList.add("open");
-  } else {
-    alert(art + " wird noch eingerichtet.");
-  }
+/* Kaffee- und Rauchpause */
+let aktuellePause = "Kaffeepause";
+
+function pauseOeffnen(art) {
+  aktuellePause = art;
+
+  const kaffee = art === "Kaffeepause";
+
+  document.getElementById("pauseTitle").textContent =
+    kaffee ? "☕ Kaffeepause planen" : "🚬 Rauchpause planen";
+
+  document.getElementById("pauseIntro").textContent =
+    kaffee
+      ? "Erstelle eine Einladung für deine Kaffeepause."
+      : "Erstelle eine Einladung für deine Rauchpause.";
+
+  document.getElementById("coffeePlaceSection").style.display =
+    kaffee ? "block" : "none";
+
+  document.getElementById("smokePlaceSection").style.display =
+    kaffee ? "none" : "block";
+
+  document.getElementById("pauseModal").classList.add("open");
+
+  /* Alte Eingaben beim Öffnen zurücksetzen */
+  document.querySelector('input[name="pauseWhen"][value="Jetzt"]').checked = true;
+  document.querySelector('input[name="pauseWhen"][value="Uhrzeit"]').checked = false;
+  document.getElementById("pauseTime").value = "";
+  document.getElementById("pauseTime").style.display = "none";
+
+  document.querySelectorAll('input[name="coffeePlace"]').forEach(input => {
+    input.checked = false;
+  });
+
+  document.getElementById("coffeeCustomPlace").value = "";
+  document.getElementById("coffeeCustomPlace").style.display = "none";
 }
 
-function coffeeClose() {
-  document.getElementById("coffeeModal").classList.remove("open");
+function pauseSchliessen() {
+  document.getElementById("pauseModal").classList.remove("open");
 }
 
-function coffeeTimeToggle() {
+function pauseTimeToggle() {
   const other =
-    document.querySelector('input[name="coffeeWhen"]:checked').value === "Uhrzeit";
+    document.querySelector('input[name="pauseWhen"]:checked').value === "Uhrzeit";
 
-  document.getElementById("coffeeTime").style.display =
+  document.getElementById("pauseTime").style.display =
     other ? "block" : "none";
 }
 
@@ -698,17 +739,11 @@ function coffeePlaceToggle() {
     custom ? "block" : "none";
 }
 
-function coffeeCreate() {
+function pauseVorbereiten() {
   const when =
-    document.querySelector('input[name="coffeeWhen"]:checked')?.value;
+    document.querySelector('input[name="pauseWhen"]:checked')?.value;
 
-  const time = document.getElementById("coffeeTime").value;
-
-  const place =
-    document.querySelector('input[name="coffeePlace"]:checked')?.value;
-
-  const custom =
-    document.getElementById("coffeeCustomPlace").value.trim();
+  const time = document.getElementById("pauseTime").value;
 
   if (!when) {
     alert("Bitte wähle eine Zeit aus.");
@@ -720,32 +755,43 @@ function coffeeCreate() {
     return;
   }
 
-  if (!place) {
-    alert("Bitte wähle einen Treffpunkt aus.");
-    return;
+  let place = "";
+
+  if (aktuellePause === "Kaffeepause") {
+    place =
+      document.querySelector('input[name="coffeePlace"]:checked')?.value;
+
+    const custom =
+      document.getElementById("coffeeCustomPlace").value.trim();
+
+    if (!place) {
+      alert("Bitte wähle einen Treffpunkt aus.");
+      return;
+    }
+
+    if (place === "Eigener Treffpunkt") {
+      if (!custom) {
+        alert("Bitte trage deinen Treffpunkt ein.");
+        return;
+      }
+      place = custom;
+    }
+  } else {
+    place = "Raucherplatz draußen";
   }
 
-  if (place === "Eigener Treffpunkt" && !custom) {
-    alert("Bitte trage deinen Treffpunkt ein.");
-    return;
-  }
-
-  const finalPlace =
-    place === "Eigener Treffpunkt" ? custom : place;
-
-  const finalTime =
-    when === "Jetzt" ? "Jetzt" : time + " Uhr";
+  const finalTime = when === "Jetzt" ? "Jetzt" : time + " Uhr";
 
   alert(
-    "Deine Kaffeepause ist vorbereitet:\n\n" +
+    "Deine " + aktuellePause + " ist vorbereitet:\n\n" +
     "Zeit: " + finalTime +
-    "\nTreffpunkt: " + finalPlace +
+    "\nTreffpunkt: " + place +
     "\n\nDu bist automatisch als Teilnehmer eingetragen." +
-    "\n\nEinladungen und gemeinsame Teilnehmerübersicht " +
+    "\n\nDie Kollegen-Auswahl und der gemeinsame Versand " +
     "werden im nächsten Schritt mit der Datenbank verbunden."
   );
 
-  coffeeClose();
+  pauseSchliessen();
 }
 
 /* Dialogfenster durch Tippen auf den Hintergrund schließen */
@@ -753,8 +799,8 @@ document.getElementById("chefKommtModal").addEventListener("click", function(eve
   if (event.target === this) chefKommtSchliessen();
 });
 
-document.getElementById("coffeeModal").addEventListener("click", function(event) {
-  if (event.target === this) coffeeClose();
+document.getElementById("pauseModal").addEventListener("click", function(event) {
+  if (event.target === this) pauseSchliessen();
 });
 
 /* Weitere Buttons */
