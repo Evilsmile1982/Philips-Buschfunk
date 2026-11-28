@@ -19,7 +19,7 @@
 
 body {
   margin: 0;
-  padding: max(22px, env(safe-area-inset-top)) 12px 20px;
+  padding: max(8px, env(safe-area-inset-top)) 10px 8px;
   min-height: 100vh;
   font-family: Arial, sans-serif;
   background: #020b19;
@@ -32,24 +32,26 @@ body {
   margin: 0 auto;
 }
 
+/* Titelbild */
 header {
-  margin-bottom: 12px;
   text-align: center;
+  margin-bottom: 6px;
 }
 
 .banner {
   display: block;
   width: 100%;
-  max-height: 220px;
+  height: 125px;
   object-fit: contain;
-  border-radius: 15px;
+  border-radius: 12px;
 }
 
+/* Hauptbuttons */
 .buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 9px;
+  gap: 5px 8px;
 }
 
 .button {
@@ -62,7 +64,7 @@ header {
 }
 
 .button:active {
-  transform: scale(.96);
+  transform: scale(.97);
 }
 
 .button img {
@@ -72,55 +74,64 @@ header {
   object-fit: contain;
 }
 
+/* Spiele mittig und kleiner */
 .games {
   grid-column: 1 / -1;
-  width: 68%;
+  width: 48%;
   justify-self: center;
-  margin-top: 3px;
+  margin-top: 0;
 }
 
+/* Mitarbeiterbereich kompakt */
 .employee-section {
-  margin-top: 16px;
-  padding: 14px;
+  margin-top: 7px;
+  padding: 9px 11px;
   border: 1px solid #087ab0;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #091c32;
 }
 
 .employee-section h2 {
-  margin: 0 0 9px;
+  margin: 0 0 5px;
   color: #22dfff;
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .employee-section p {
+  margin: 4px 0 7px;
   color: #b8cce0;
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 .login-link {
   display: block;
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 8px;
+  border-radius: 9px;
   background: #087ab0;
   color: white;
   text-align: center;
   text-decoration: none;
+  font-size: 14px;
   font-weight: bold;
 }
 
-/* Statusbuttons */
+/* Status nebeneinander */
 .status-section {
-  margin-top: 18px;
+  margin-top: 8px;
 }
 
 .status-title {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   color: #22dfff;
-  font-size: 17px;
+  font-size: 16px;
   text-align: center;
+}
+
+.status-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .status-button {
@@ -128,9 +139,8 @@ header {
   display: block;
   width: 100%;
   padding: 0;
-  margin: 10px 0;
   border: none;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: transparent;
   cursor: pointer;
@@ -146,23 +156,23 @@ header {
 .status-button.active {
   filter: brightness(1.12) saturate(1.12);
   opacity: 1;
-  box-shadow: 0 0 16px rgba(34, 223, 255, .3);
+  box-shadow: 0 0 12px rgba(34, 223, 255, .35);
 }
 
 .status-button.inactive {
-  filter: brightness(.42) saturate(.65);
+  filter: brightness(.38) saturate(.6);
   opacity: .8;
 }
 
-/* Runder Platz für das Profilbild */
+/* Profilbild rechts im aktiven Button */
 .profile-circle {
   position: absolute;
   top: 50%;
-  right: 5.5%;
-  width: 17%;
+  right: 5%;
+  width: 20%;
   aspect-ratio: 1 / 1;
   transform: translateY(-50%);
-  border: 3px solid white;
+  border: 2px solid white;
   border-radius: 50%;
   background: rgba(2, 11, 25, .3);
   overflow: hidden;
@@ -184,18 +194,18 @@ header {
 
 /* Profilbild auswählen */
 .photo-area {
-  margin-top: 12px;
+  margin-top: 6px;
   text-align: center;
 }
 
 .photo-label {
   display: inline-block;
-  padding: 10px 15px;
+  padding: 6px 12px;
   border: 1px solid #087ab0;
-  border-radius: 10px;
+  border-radius: 9px;
   background: #091c32;
   color: white;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -204,10 +214,39 @@ header {
 }
 
 .footer {
-  margin: 15px 0 8px;
+  margin: 7px 0 3px;
   text-align: center;
   color: #6d9dbb;
-  font-size: 11px;
+  font-size: 10px;
+}
+
+/* Bei besonders kleinen Bildschirmen noch kompakter */
+@media (max-height: 760px) {
+  .banner {
+    height: 95px;
+  }
+
+  .employee-section {
+    margin-top: 5px;
+    padding: 7px 9px;
+  }
+
+  .employee-section p {
+    margin: 3px 0 5px;
+    font-size: 11px;
+  }
+
+  .games {
+    width: 42%;
+  }
+
+  .status-section {
+    margin-top: 5px;
+  }
+
+  .photo-area {
+    margin-top: 4px;
+  }
 }
 </style>
 </head>
@@ -257,8 +296,8 @@ header {
 
   <p>
     Hier entsteht die gemeinsame Mitarbeiterliste.
-    Du kannst später auswählen, welche Kollegen
-    deine Nachrichten und Einladungen erhalten.
+    Später kannst du auswählen, welche Kollegen
+    deine Nachrichten erhalten.
   </p>
 
   <a class="login-link" href="login.html">
@@ -267,35 +306,40 @@ header {
 </section>
 
 <section class="status-section">
+
   <h2 class="status-title">Mein Status</h2>
 
-  <button id="angemeldetButton"
-          class="status-button"
-          type="button"
-          onclick="setStatus('angemeldet')">
+  <div class="status-buttons">
 
-    <img class="status-art"
-         src="angemeldet.png"
-         alt="ANGEMELDET">
+    <button id="angemeldetButton"
+            class="status-button"
+            type="button"
+            onclick="setStatus('angemeldet')">
 
-    <span class="profile-circle" id="angemeldetProfil">
-      <img id="angemeldetFoto" alt="Profilbild">
-    </span>
-  </button>
+      <img class="status-art"
+           src="angemeldet.png"
+           alt="ANGEMELDET">
 
-  <button id="abgemeldetButton"
-          class="status-button"
-          type="button"
-          onclick="setStatus('abgemeldet')">
+      <span class="profile-circle" id="angemeldetProfil">
+        <img id="angemeldetFoto" alt="Profilbild">
+      </span>
+    </button>
 
-    <img class="status-art"
-         src="abgemeldet.png"
-         alt="ABGEMELDET">
+    <button id="abgemeldetButton"
+            class="status-button"
+            type="button"
+            onclick="setStatus('abgemeldet')">
 
-    <span class="profile-circle" id="abgemeldetProfil">
-      <img id="abgemeldetFoto" alt="Profilbild">
-    </span>
-  </button>
+      <img class="status-art"
+           src="abgemeldet.png"
+           alt="ABGEMELDET">
+
+      <span class="profile-circle" id="abgemeldetProfil">
+        <img id="abgemeldetFoto" alt="Profilbild">
+      </span>
+    </button>
+
+  </div>
 
   <div class="photo-area">
     <label class="photo-label" for="profileUpload">
@@ -308,6 +352,7 @@ header {
       accept="image/*"
       onchange="profilbildLaden(event)">
   </div>
+
 </section>
 
 </main>
@@ -335,7 +380,7 @@ function spiele() {
   alert("Der Spielebereich wird noch eingerichtet.");
 }
 
-/* Status speichern und umschalten */
+/* Status umschalten */
 function setStatus(status) {
   localStorage.setItem("buschfunkStatus", status);
   statusAnzeigen();
@@ -348,8 +393,7 @@ function statusAnzeigen() {
 
   const foto = localStorage.getItem("buschfunkProfilbild");
 
-  const angemeldet =
-    status === "angemeldet";
+  const angemeldet = status === "angemeldet";
 
   const angemeldetButton =
     document.getElementById("angemeldetButton");
@@ -417,7 +461,7 @@ function profilbildLaden(event) {
   reader.readAsDataURL(datei);
 }
 
-/* Beim Öffnen der App gespeicherten Status laden */
+/* Beim Start gespeicherten Status laden */
 statusAnzeigen();
 
 if ("serviceWorker" in navigator) {
