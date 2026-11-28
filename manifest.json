@@ -1,0 +1,20 @@
+
+{
+  "name": "Philips Buschfunk",
+  "short_name": "Buschfunk",
+  "description": "Der private Firmen-Buschfunk",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020b19",
+  "theme_color": "#06152e",
+  "icons": [
+    {
+      "src": "app_icoon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
