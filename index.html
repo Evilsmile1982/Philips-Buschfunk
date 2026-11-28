@@ -116,11 +116,9 @@ header {
 <body>
 
 <header>
-  <img
-    class="banner"
-    src="titelbild.png"
-    alt="Philips Buschfunk"
-  >
+  <img class="banner"
+       src="titelbild.png"
+       alt="Philips Buschfunk">
 </header>
 
 <main>
@@ -134,7 +132,7 @@ header {
 
   <button class="button" onclick="chefWeg()">
     <img src="chef_ist_weg.png"
-         alt="Chef ist wieder weg">
+         alt="Chef ist weg">
   </button>
 
   <button class="button" onclick="pause('Kaffeepause')">
@@ -178,11 +176,11 @@ header {
 
 <script>
 function chefKommt() {
-  alert("Die Funktion Chef kommt wird noch eingerichtet.");
+  alert("Chef kommt wird noch eingerichtet.");
 }
 
 function chefWeg() {
-  alert("Die Funktion Chef ist weg wird noch eingerichtet.");
+  alert("Chef ist weg wird noch eingerichtet.");
 }
 
 function pause(art) {
@@ -191,6 +189,16 @@ function pause(art) {
 
 function spiele() {
   alert("Der Spielebereich wird noch eingerichtet.");
+}
+
+// Service Worker registrieren
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(function(error) {
+        console.error("Service Worker Fehler:", error);
+      });
+  });
 }
 </script>
 
