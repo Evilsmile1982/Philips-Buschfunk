@@ -5,17 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#06152e">
-
 <title>Philips Buschfunk</title>
-
 <link rel="icon" type="image/png" href="app_icoon.png">
 <link rel="apple-touch-icon" href="app_icoon.png">
 <link rel="manifest" href="manifest.json">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -32,10 +28,10 @@ body {
   margin: 0 auto;
 }
 
-/* Titelbild: volle Breite, nichts abschneiden */
 header {
   text-align: center;
   margin: 0 -10px 10px;
+  overflow: visible;
 }
 
 .banner {
@@ -43,11 +39,10 @@ header {
   width: 100%;
   height: auto;
   object-fit: contain;
-  object-position: center;
   border-radius: 0;
+  animation: titelEinfahren .75s cubic-bezier(.2,.8,.25,1) both;
 }
 
-/* Hauptbuttons */
 .buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -64,9 +59,7 @@ header {
   cursor: pointer;
 }
 
-.button:active {
-  transform: scale(.97);
-}
+.button:active { transform: scale(.97); }
 
 .button img {
   display: block;
@@ -75,21 +68,10 @@ header {
   object-fit: contain;
 }
 
-/* Spiele mittig und kleiner */
 .games {
   grid-column: 1 / -1;
   width: 48%;
   justify-self: center;
-  margin-top: 0;
-}
-
-/* STARTANIMATION */
-header {
-  overflow: visible;
-}
-
-.banner {
-  animation: titelEinfahren 0.75s cubic-bezier(.2,.8,.25,1) both;
 }
 
 .buttons .button {
@@ -103,159 +85,69 @@ header {
   animation-name: vonLinks;
   animation-delay: .12s;
 }
-
 .buttons .button:nth-child(2) {
   animation-name: vonRechts;
   animation-delay: .12s;
 }
-
 .buttons .button:nth-child(3) {
   animation-name: vonLinksUnten;
   animation-delay: .20s;
 }
-
 .buttons .button:nth-child(4) {
   animation-name: vonRechtsUnten;
   animation-delay: .20s;
 }
-
 .buttons .button:nth-child(5) {
   animation-name: vonUnten;
   animation-delay: .28s;
 }
 
 @keyframes titelEinfahren {
-  0% {
-    opacity: 0;
-    transform: translateY(-100vh);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(-100vh); }
+  70% { opacity: 1; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Links und rechts nähern sich der Mitte und federn zurück */
 @keyframes vonLinks {
-  0% {
-    opacity: 0;
-    transform: translate(-110vw, 35vh) scale(.45);
-  }
-  48% {
-    opacity: 1;
-    transform: translate(35%, 35%) scale(.65);
-  }
-  68% {
-    transform: translate(-8px, -5px) scale(1.04);
-  }
-  84% {
-    transform: translate(4px, 2px) scale(.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
+  0% { opacity: 0; transform: translate(-110vw,35vh) scale(.45); }
+  48% { opacity: 1; transform: translate(35%,35%) scale(.65); }
+  68% { transform: translate(-8px,-5px) scale(1.04); }
+  84% { transform: translate(4px,2px) scale(.98); }
+  100% { opacity: 1; transform: translate(0,0) scale(1); }
 }
 
 @keyframes vonRechts {
-  0% {
-    opacity: 0;
-    transform: translate(110vw, 35vh) scale(.45);
-  }
-  48% {
-    opacity: 1;
-    transform: translate(-35%, 35%) scale(.65);
-  }
-  68% {
-    transform: translate(8px, -5px) scale(1.04);
-  }
-  84% {
-    transform: translate(-4px, 2px) scale(.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
+  0% { opacity: 0; transform: translate(110vw,35vh) scale(.45); }
+  48% { opacity: 1; transform: translate(-35%,35%) scale(.65); }
+  68% { transform: translate(8px,-5px) scale(1.04); }
+  84% { transform: translate(-4px,2px) scale(.98); }
+  100% { opacity: 1; transform: translate(0,0) scale(1); }
 }
 
 @keyframes vonLinksUnten {
-  0% {
-    opacity: 0;
-    transform: translate(-100vw, 80vh) scale(.4);
-  }
-  48% {
-    opacity: 1;
-    transform: translate(35%, -20%) scale(.65);
-  }
-  68% {
-    transform: translate(-7px, 5px) scale(1.04);
-  }
-  84% {
-    transform: translate(3px, -2px) scale(.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
+  0% { opacity: 0; transform: translate(-100vw,80vh) scale(.4); }
+  48% { opacity: 1; transform: translate(35%,-20%) scale(.65); }
+  68% { transform: translate(-7px,5px) scale(1.04); }
+  84% { transform: translate(3px,-2px) scale(.98); }
+  100% { opacity: 1; transform: translate(0,0) scale(1); }
 }
 
 @keyframes vonRechtsUnten {
-  0% {
-    opacity: 0;
-    transform: translate(100vw, 80vh) scale(.4);
-  }
-  48% {
-    opacity: 1;
-    transform: translate(-35%, -20%) scale(.65);
-  }
-  68% {
-    transform: translate(7px, 5px) scale(1.04);
-  }
-  84% {
-    transform: translate(-3px, -2px) scale(.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
+  0% { opacity: 0; transform: translate(100vw,80vh) scale(.4); }
+  48% { opacity: 1; transform: translate(-35%,-20%) scale(.65); }
+  68% { transform: translate(7px,5px) scale(1.04); }
+  84% { transform: translate(-3px,-2px) scale(.98); }
+  100% { opacity: 1; transform: translate(0,0) scale(1); }
 }
 
 @keyframes vonUnten {
-  0% {
-    opacity: 0;
-    transform: translateY(100vh) scale(.4);
-  }
-  48% {
-    opacity: 1;
-    transform: translateY(-25%) scale(.65);
-  }
-  68% {
-    transform: translateY(8px) scale(1.04);
-  }
-  84% {
-    transform: translateY(-3px) scale(.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  0% { opacity: 0; transform: translateY(100vh) scale(.4); }
+  48% { opacity: 1; transform: translateY(-25%) scale(.65); }
+  68% { transform: translateY(8px) scale(1.04); }
+  84% { transform: translateY(-3px) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Bei reduzierter Bewegung Animation ausschalten */
-@media (prefers-reduced-motion: reduce) {
-  .banner,
-  .buttons .button {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-/* Mitarbeiterbereich */
 .employee-section {
   margin-top: 7px;
   padding: 9px 11px;
@@ -289,10 +181,7 @@ header {
   font-weight: bold;
 }
 
-/* Statusbuttons nebeneinander */
-.status-section {
-  margin-top: 8px;
-}
+.status-section { margin-top: 8px; }
 
 .status-title {
   margin: 0 0 6px;
@@ -329,7 +218,7 @@ header {
 .status-button.active {
   filter: brightness(1.12) saturate(1.12);
   opacity: 1;
-  box-shadow: 0 0 12px rgba(34, 223, 255, .35);
+  box-shadow: 0 0 12px rgba(34,223,255,.35);
 }
 
 .status-button.inactive {
@@ -337,7 +226,6 @@ header {
   opacity: .8;
 }
 
-/* Profilbild rechts im aktiven Button */
 .profile-circle {
   position: absolute;
   top: 50%;
@@ -347,7 +235,7 @@ header {
   transform: translateY(-50%);
   border: 2px solid white;
   border-radius: 50%;
-  background: rgba(2, 11, 25, .3);
+  background: rgba(2,11,25,.3);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -361,11 +249,8 @@ header {
   object-fit: cover;
 }
 
-.profile-circle.has-photo img {
-  display: block;
-}
+.profile-circle.has-photo img { display: block; }
 
-/* Profilbild auswählen */
 .photo-area {
   margin-top: 6px;
   text-align: center;
@@ -382,9 +267,7 @@ header {
   cursor: pointer;
 }
 
-#profileUpload {
-  display: none;
-}
+#profileUpload { display: none; }
 
 .footer {
   margin: 7px 0 3px;
@@ -393,24 +276,22 @@ header {
   font-size: 10px;
 }
 
-/* Fenster für Chef kommt */
-.chef-modal {
+/* Gemeinsame Gestaltung der Dialogfenster */
+.chef-modal, .coffee-modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 1000;
   padding: 14px;
-  background: rgba(0, 0, 0, .84);
+  background: rgba(0,0,0,.84);
   overflow-y: auto;
   align-items: center;
   justify-content: center;
 }
 
-.chef-modal.open {
-  display: flex;
-}
+.chef-modal.open, .coffee-modal.open { display: flex; }
 
-.chef-modal-box {
+.chef-modal-box, .coffee-box {
   width: 100%;
   max-width: 480px;
   max-height: 92vh;
@@ -422,14 +303,14 @@ header {
   box-shadow: 0 0 24px #00bfff44;
 }
 
-.chef-modal-box h2 {
+.chef-modal-box h2, .coffee-box h2 {
   margin: 0 0 8px;
   color: #22dfff;
   text-align: center;
   font-size: 22px;
 }
 
-.chef-modal-intro {
+.chef-modal-intro, .coffee-intro {
   margin: 0 0 16px;
   color: #c4d6e6;
   text-align: center;
@@ -437,19 +318,20 @@ header {
   line-height: 1.4;
 }
 
-.chef-modal-box h3 {
+.chef-modal-box h3, .coffee-box h3 {
   margin: 17px 0 9px;
   color: #22dfff;
   font-size: 16px;
 }
 
-.chef-choice-list {
+.chef-choice-list, .coffee-choice-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.chef-choice {
+.chef-choice-list { grid-template-columns: 1fr 1fr; }
+
+.chef-choice, .coffee-choice {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -463,7 +345,7 @@ header {
   cursor: pointer;
 }
 
-.chef-choice input {
+.chef-choice input, .coffee-choice input {
   width: 19px;
   height: 19px;
   margin: 0;
@@ -471,8 +353,7 @@ header {
   flex-shrink: 0;
 }
 
-/* Empfängerbereich */
-.recipient-info {
+.recipient-info, .coffee-recipient-info {
   padding: 13px;
   border: 1px dashed #52748d;
   border-radius: 9px;
@@ -482,17 +363,15 @@ header {
   line-height: 1.5;
 }
 
-.recipient-info strong {
-  color: #22dfff;
-}
+.recipient-info strong, .coffee-recipient-info strong { color: #22dfff; }
 
-.chef-modal-actions {
+.chef-modal-actions, .coffee-actions {
   display: flex;
   gap: 9px;
   margin-top: 19px;
 }
 
-.chef-modal-actions button {
+.chef-modal-actions button, .coffee-actions button {
   flex: 1;
   padding: 12px 8px;
   border: none;
@@ -502,12 +381,12 @@ header {
   cursor: pointer;
 }
 
-.chef-cancel {
+.chef-cancel, .coffee-cancel {
   background: #33485b;
   color: white;
 }
 
-.chef-next {
+.chef-next, .coffee-create {
   background: #087ab0;
   color: white;
 }
@@ -520,32 +399,39 @@ header {
   text-align: center;
 }
 
-/* Kleine Bildschirme */
+.coffee-field {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid #52748d;
+  border-radius: 9px;
+  background: #07182b;
+  color: white;
+  font-size: 15px;
+}
+
+.coffee-hint {
+  margin: 7px 0 0;
+  color: #9fb6c9;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 @media (max-height: 760px) {
-  .employee-section {
-    margin-top: 5px;
-    padding: 7px 9px;
-  }
+  .employee-section { margin-top: 5px; padding: 7px 9px; }
+  .employee-section p { margin: 3px 0 5px; font-size: 11px; }
+  .games { width: 42%; }
+  .status-section { margin-top: 5px; }
+  .photo-area { margin-top: 4px; }
+  .chef-modal, .coffee-modal { align-items: flex-start; }
+}
 
-  .employee-section p {
-    margin: 3px 0 5px;
-    font-size: 11px;
-  }
-
-  .games {
-    width: 42%;
-  }
-
-  .status-section {
-    margin-top: 5px;
-  }
-
-  .photo-area {
-    margin-top: 4px;
-  }
-
-  .chef-modal {
-    align-items: flex-start;
+@media (prefers-reduced-motion: reduce) {
+  .banner, .buttons .button {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 </style>
@@ -555,216 +441,207 @@ header {
 <div class="page">
 
 <header>
-  <img class="banner"
-       src="titelbild.png"
-       alt="Philips Buschfunk">
+  <img class="banner" src="titelbild.png" alt="Philips Buschfunk">
 </header>
 
 <main>
-
 <div class="buttons">
 
   <button class="button" onclick="chefKommt()">
-    <img src="chef_in_der_halle.png"
-         alt="Chef in der Halle">
+    <img src="chef_in_der_halle.png" alt="Chef in der Halle">
   </button>
 
   <button class="button" onclick="chefWeg()">
-    <img src="chef_ist_wieder_weg.png"
-         alt="Chef ist wieder weg">
+    <img src="chef_ist_wieder_weg.png" alt="Chef ist wieder weg">
   </button>
 
   <button class="button" onclick="pause('Kaffeepause')">
-    <img src="kaffeepause.png"
-         alt="Kaffeepause">
+    <img src="kaffeepause.png" alt="Kaffeepause">
   </button>
 
   <button class="button" onclick="pause('Rauchpause')">
-    <img src="rauchpause.png"
-         alt="Rauchpause">
+    <img src="rauchpause.png" alt="Rauchpause">
   </button>
 
   <button class="button games" onclick="spiele()">
-    <img src="spiele.png"
-         alt="Spiele">
+    <img src="spiele.png" alt="Spiele">
   </button>
 
 </div>
 
 <section class="employee-section">
   <h2>👥 Mitarbeiter im Philips Buschfunk</h2>
-
   <p>
     Hier entsteht die gemeinsame Mitarbeiterliste.
     Später kannst du auswählen, welche Kollegen
     deine Nachrichten erhalten.
   </p>
-
-  <a class="login-link" href="login.html">
-    Mitarbeiter-Anmeldung
-  </a>
+  <a class="login-link" href="login.html">Mitarbeiter-Anmeldung</a>
 </section>
 
 <section class="status-section">
-
   <h2 class="status-title">Mein Status</h2>
 
   <div class="status-buttons">
-
-    <button id="angemeldetButton"
-            class="status-button"
-            type="button"
+    <button id="angemeldetButton" class="status-button" type="button"
             onclick="setStatus('angemeldet')">
-
-      <img class="status-art"
-           src="angemeldet.png"
-           alt="ANGEMELDET">
-
+      <img class="status-art" src="angemeldet.png" alt="ANGEMELDET">
       <span class="profile-circle" id="angemeldetProfil">
         <img id="angemeldetFoto" alt="Profilbild">
       </span>
     </button>
 
-    <button id="abgemeldetButton"
-            class="status-button"
-            type="button"
+    <button id="abgemeldetButton" class="status-button" type="button"
             onclick="setStatus('abgemeldet')">
-
-      <img class="status-art"
-           src="abgemeldet.png"
-           alt="ABGEMELDET">
-
+      <img class="status-art" src="abgemeldet.png" alt="ABGEMELDET">
       <span class="profile-circle" id="abgemeldetProfil">
         <img id="abgemeldetFoto" alt="Profilbild">
       </span>
     </button>
-
   </div>
 
   <div class="photo-area">
-    <label class="photo-label" for="profileUpload">
-      📷 Profilbild auswählen
-    </label>
-
-    <input
-      type="file"
-      id="profileUpload"
-      accept="image/*"
-      onchange="profilbildLaden(event)">
+    <label class="photo-label" for="profileUpload">📷 Profilbild auswählen</label>
+    <input type="file" id="profileUpload" accept="image/*"
+           onchange="profilbildLaden(event)">
   </div>
-
 </section>
-
 </main>
 
 <div class="footer">
   Philips Buschfunk · Sag Bescheid, dass wir alle wissen
 </div>
-
 </div>
 
-<!-- Chef-kommt-Auswahlfenster -->
-<div class="chef-modal"
-     id="chefKommtModal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="chefModalTitel">
+<!-- Kaffeepause -->
+<div class="coffee-modal" id="coffeeModal" role="dialog"
+     aria-modal="true" aria-labelledby="coffeeTitle">
+  <div class="coffee-box">
+    <h2 id="coffeeTitle">☕ Kaffeepause planen</h2>
+    <p class="coffee-intro">Erstelle eine Einladung für deine Kollegen.</p>
 
+    <h3>1. Wann?</h3>
+    <div class="coffee-choice-list">
+      <label class="coffee-choice">
+        <input type="radio" name="coffeeWhen" value="Jetzt" checked
+               onchange="coffeeTimeToggle()">
+        Jetzt
+      </label>
+      <label class="coffee-choice">
+        <input type="radio" name="coffeeWhen" value="Uhrzeit"
+               onchange="coffeeTimeToggle()">
+        Andere Uhrzeit
+      </label>
+    </div>
+
+    <input class="coffee-field" id="coffeeTime" type="time"
+           style="display:none">
+
+    <h3>2. Wo ist der Treffpunkt?</h3>
+    <div class="coffee-choice-list" id="coffeePlaces">
+      <label class="coffee-choice">
+        <input type="radio" name="coffeePlace" value="Raucherplatz draußen"
+               onchange="coffeePlaceToggle()">
+        Raucherplatz draußen
+      </label>
+      <label class="coffee-choice">
+        <input type="radio" name="coffeePlace" value="Kantine/Pausenraum"
+               onchange="coffeePlaceToggle()">
+        Kantine/Pausenraum
+      </label>
+      <label class="coffee-choice">
+        <input type="radio" name="coffeePlace" value="Kaffeeautomat/Messraum"
+               onchange="coffeePlaceToggle()">
+        Kaffeeautomat/Messraum
+      </label>
+      <label class="coffee-choice">
+        <input type="radio" name="coffeePlace" value="Eigener Treffpunkt"
+               onchange="coffeePlaceToggle()">
+        Frei zum selbst Ausfüllen
+      </label>
+    </div>
+
+    <input class="coffee-field" id="coffeeCustomPlace" type="text"
+           maxlength="80" placeholder="Eigenen Treffpunkt eingeben"
+           style="display:none">
+
+    <h3>3. Wen möchtest du einladen?</h3>
+    <div class="coffee-recipient-info">
+      Die Auswahl der registrierten Kollegen wird mit den Mitarbeiterkonten
+      verbunden, sobald die gemeinsame Anmeldung eingerichtet ist.
+      Es werden später nur ausdrücklich ausgewählte Kollegen eingeladen –
+      niemals automatisch alle.
+      <br><br>
+      <strong>Du selbst bist als Ersteller automatisch dabei.</strong>
+    </div>
+
+    <div class="coffee-actions">
+      <button class="coffee-cancel" type="button" onclick="coffeeClose()">
+        Abbrechen
+      </button>
+      <button class="coffee-create" type="button" onclick="coffeeCreate()">
+        Einladung vorbereiten
+      </button>
+    </div>
+
+    <p class="chef-modal-note">
+      Dies ist zunächst die Eingabemaske. Noch werden keine Einladungen
+      versendet oder auf anderen Handys gespeichert.
+    </p>
+  </div>
+</div>
+
+<!-- Chef kommt -->
+<div class="chef-modal" id="chefKommtModal" role="dialog"
+     aria-modal="true" aria-labelledby="chefModalTitel">
   <div class="chef-modal-box">
-
     <h2 id="chefModalTitel">🚨 Chef kommt!</h2>
-
     <p class="chef-modal-intro">
       Wähle aus, wer die Halle betreten hat.
       Du kannst mehrere Personen gleichzeitig markieren.
     </p>
 
     <h3>1. Wer ist in die Halle gekommen?</h3>
-
     <div class="chef-choice-list" id="personenAuswahl">
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Köchl">
-        Köchl
-      </label>
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Lieber">
-        Lieber
-      </label>
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Ladurner">
-        Ladurner
-      </label>
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Türmer">
-        Türmer
-      </label>
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Rammel">
-        Rammel
-      </label>
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Besuch">
-        Besuch
-      </label>
-
-      <label class="chef-choice">
-        <input type="checkbox" value="Auditoren">
-        Auditoren
-      </label>
-
+      <label class="chef-choice"><input type="checkbox" value="Köchl">Köchl</label>
+      <label class="chef-choice"><input type="checkbox" value="Lieber">Lieber</label>
+      <label class="chef-choice"><input type="checkbox" value="Ladurner">Ladurner</label>
+      <label class="chef-choice"><input type="checkbox" value="Türmer">Türmer</label>
+      <label class="chef-choice"><input type="checkbox" value="Rammel">Rammel</label>
+      <label class="chef-choice"><input type="checkbox" value="Besuch">Besuch</label>
+      <label class="chef-choice"><input type="checkbox" value="Auditoren">Auditoren</label>
     </div>
 
     <h3>2. Welche Kollegen sollen die Meldung erhalten?</h3>
-
     <div class="recipient-info">
       <strong>Deine Empfängerliste</strong><br><br>
-
       Hier erscheinen später alle registrierten Mitarbeiter.
       Du kannst einzelne oder mehrere Kollegen auswählen.
-
       <br><br>
-
       Die Kollegen, mit denen du am häufigsten zusammenarbeitest,
       werden automatisch ganz oben angezeigt.
-
       <br><br>
-
       <strong>Wichtig:</strong>
       Es wird niemals automatisch an alle Mitarbeiter gesendet.
       Nur die von dir ausgewählten Kollegen erhalten die Meldung.
     </div>
 
     <div class="chef-modal-actions">
-
-      <button class="chef-cancel"
-              type="button"
-              onclick="chefKommtSchliessen()">
-        Abbrechen
-      </button>
-
-      <button class="chef-next"
-              type="button"
-              onclick="chefKommtWeiter()">
-        Weiter
-      </button>
-
+      <button class="chef-cancel" type="button"
+              onclick="chefKommtSchliessen()">Abbrechen</button>
+      <button class="chef-next" type="button"
+              onclick="chefKommtWeiter()">Weiter</button>
     </div>
 
     <p class="chef-modal-note">
       Die Empfängerliste wird später mit den echten Mitarbeiterkonten
       verbunden. Diese Vorschau versendet noch keine Nachrichten.
     </p>
-
   </div>
 </div>
 
 <script>
+/* Chef kommt */
 function chefKommt() {
   document.getElementById("chefKommtModal").classList.add("open");
 }
@@ -776,9 +653,7 @@ function chefKommtSchliessen() {
 function chefKommtWeiter() {
   const ausgewaehlt = Array.from(
     document.querySelectorAll('#personenAuswahl input:checked')
-  ).map(function(element) {
-    return element.value;
-  });
+  ).map(element => element.value);
 
   if (ausgewaehlt.length === 0) {
     alert("Bitte wähle zuerst aus, wer die Halle betreten hat.");
@@ -788,24 +663,103 @@ function chefKommtWeiter() {
   alert(
     "Ausgewählt: " + ausgewaehlt.join(", ") +
     "\n\nDie Auswahl funktioniert bereits. " +
-    "Im nächsten Schritt verbinden wir die Empfängerliste " +
-    "mit den registrierten Mitarbeitern. " +
+    "Die Empfängerliste wird später verbunden. " +
     "Es wurde noch keine Nachricht versendet."
   );
 }
 
-document.getElementById("chefKommtModal").addEventListener("click", function(event) {
-  if (event.target === this) {
-    chefKommtSchliessen();
+/* Kaffeepause */
+function pause(art) {
+  if (art === "Kaffeepause") {
+    document.getElementById("coffeeModal").classList.add("open");
+  } else {
+    alert(art + " wird noch eingerichtet.");
   }
-});
-
-function chefWeg() {
-  alert("Chef ist weg wird noch eingerichtet.");
 }
 
-function pause(art) {
-  alert(art + " wird noch eingerichtet.");
+function coffeeClose() {
+  document.getElementById("coffeeModal").classList.remove("open");
+}
+
+function coffeeTimeToggle() {
+  const other =
+    document.querySelector('input[name="coffeeWhen"]:checked').value === "Uhrzeit";
+
+  document.getElementById("coffeeTime").style.display =
+    other ? "block" : "none";
+}
+
+function coffeePlaceToggle() {
+  const custom =
+    document.querySelector('input[name="coffeePlace"]:checked')?.value ===
+    "Eigener Treffpunkt";
+
+  document.getElementById("coffeeCustomPlace").style.display =
+    custom ? "block" : "none";
+}
+
+function coffeeCreate() {
+  const when =
+    document.querySelector('input[name="coffeeWhen"]:checked')?.value;
+
+  const time = document.getElementById("coffeeTime").value;
+
+  const place =
+    document.querySelector('input[name="coffeePlace"]:checked')?.value;
+
+  const custom =
+    document.getElementById("coffeeCustomPlace").value.trim();
+
+  if (!when) {
+    alert("Bitte wähle eine Zeit aus.");
+    return;
+  }
+
+  if (when === "Uhrzeit" && !time) {
+    alert("Bitte gib eine Uhrzeit ein.");
+    return;
+  }
+
+  if (!place) {
+    alert("Bitte wähle einen Treffpunkt aus.");
+    return;
+  }
+
+  if (place === "Eigener Treffpunkt" && !custom) {
+    alert("Bitte trage deinen Treffpunkt ein.");
+    return;
+  }
+
+  const finalPlace =
+    place === "Eigener Treffpunkt" ? custom : place;
+
+  const finalTime =
+    when === "Jetzt" ? "Jetzt" : time + " Uhr";
+
+  alert(
+    "Deine Kaffeepause ist vorbereitet:\n\n" +
+    "Zeit: " + finalTime +
+    "\nTreffpunkt: " + finalPlace +
+    "\n\nDu bist automatisch als Teilnehmer eingetragen." +
+    "\n\nEinladungen und gemeinsame Teilnehmerübersicht " +
+    "werden im nächsten Schritt mit der Datenbank verbunden."
+  );
+
+  coffeeClose();
+}
+
+/* Dialogfenster durch Tippen auf den Hintergrund schließen */
+document.getElementById("chefKommtModal").addEventListener("click", function(event) {
+  if (event.target === this) chefKommtSchliessen();
+});
+
+document.getElementById("coffeeModal").addEventListener("click", function(event) {
+  if (event.target === this) coffeeClose();
+});
+
+/* Weitere Buttons */
+function chefWeg() {
+  alert("Chef ist weg wird noch eingerichtet.");
 }
 
 function spiele() {
@@ -824,14 +778,10 @@ function statusAnzeigen() {
     localStorage.getItem("buschfunkStatus") || "angemeldet";
 
   const foto = localStorage.getItem("buschfunkProfilbild");
-
   const angemeldet = status === "angemeldet";
 
-  const angemeldetButton =
-    document.getElementById("angemeldetButton");
-
-  const abgemeldetButton =
-    document.getElementById("abgemeldetButton");
+  const angemeldetButton = document.getElementById("angemeldetButton");
+  const abgemeldetButton = document.getElementById("abgemeldetButton");
 
   angemeldetButton.classList.toggle("active", angemeldet);
   angemeldetButton.classList.toggle("inactive", !angemeldet);
@@ -839,17 +789,11 @@ function statusAnzeigen() {
   abgemeldetButton.classList.toggle("active", !angemeldet);
   abgemeldetButton.classList.toggle("inactive", angemeldet);
 
-  const angemeldetKreis =
-    document.getElementById("angemeldetProfil");
+  const angemeldetKreis = document.getElementById("angemeldetProfil");
+  const abgemeldetKreis = document.getElementById("abgemeldetProfil");
 
-  const abgemeldetKreis =
-    document.getElementById("abgemeldetProfil");
-
-  const angemeldetFoto =
-    document.getElementById("angemeldetFoto");
-
-  const abgemeldetFoto =
-    document.getElementById("abgemeldetFoto");
+  const angemeldetFoto = document.getElementById("angemeldetFoto");
+  const abgemeldetFoto = document.getElementById("abgemeldetFoto");
 
   angemeldetKreis.classList.remove("has-photo");
   abgemeldetKreis.classList.remove("has-photo");
@@ -871,7 +815,6 @@ function statusAnzeigen() {
 /* Profilbild vom Handy laden */
 function profilbildLaden(event) {
   const datei = event.target.files[0];
-
   if (!datei) return;
 
   if (!datei.type.startsWith("image/")) {
@@ -882,11 +825,7 @@ function profilbildLaden(event) {
   const reader = new FileReader();
 
   reader.onload = function(e) {
-    localStorage.setItem(
-      "buschfunkProfilbild",
-      e.target.result
-    );
-
+    localStorage.setItem("buschfunkProfilbild", e.target.result);
     statusAnzeigen();
   };
 
@@ -896,6 +835,7 @@ function profilbildLaden(event) {
 /* Beim Start gespeicherten Status laden */
 statusAnzeigen();
 
+/* Service Worker */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
     navigator.serviceWorker.register("./sw.js")
@@ -905,6 +845,5 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-
 </body>
 </html>
