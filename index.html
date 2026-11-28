@@ -221,6 +221,133 @@ header {
   font-size: 10px;
 }
 
+/* Fenster für Chef kommt */
+.chef-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 14px;
+  background: rgba(0, 0, 0, .84);
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.chef-modal.open {
+  display: flex;
+}
+
+.chef-modal-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+  border: 1px solid #087ab0;
+  border-radius: 17px;
+  background: #091c32;
+  box-shadow: 0 0 24px #00bfff44;
+}
+
+.chef-modal-box h2 {
+  margin: 0 0 8px;
+  color: #22dfff;
+  text-align: center;
+  font-size: 22px;
+}
+
+.chef-modal-intro {
+  margin: 0 0 16px;
+  color: #c4d6e6;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.chef-modal-box h3 {
+  margin: 17px 0 9px;
+  color: #22dfff;
+  font-size: 16px;
+}
+
+.chef-choice-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.chef-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 9px;
+  border: 1px solid #24516f;
+  border-radius: 9px;
+  background: #102b46;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chef-choice input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #00bfff;
+  flex-shrink: 0;
+}
+
+/* Empfängerbereich */
+.recipient-info {
+  padding: 13px;
+  border: 1px dashed #52748d;
+  border-radius: 9px;
+  background: #07182b;
+  color: #c4d6e6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.recipient-info strong {
+  color: #22dfff;
+}
+
+.chef-modal-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.chef-modal-actions button {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chef-cancel {
+  background: #33485b;
+  color: white;
+}
+
+.chef-next {
+  background: #087ab0;
+  color: white;
+}
+
+.chef-modal-note {
+  margin: 11px 0 0;
+  color: #91aabd;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
 /* Kleine Bildschirme */
 @media (max-height: 760px) {
   .employee-section {
@@ -243,6 +370,10 @@ header {
 
   .photo-area {
     margin-top: 4px;
+  }
+
+  .chef-modal {
+    align-items: flex-start;
   }
 }
 </style>
@@ -360,10 +491,142 @@ header {
 
 </div>
 
+<!-- Chef-kommt-Auswahlfenster -->
+<div class="chef-modal"
+     id="chefKommtModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="chefModalTitel">
+
+  <div class="chef-modal-box">
+
+    <h2 id="chefModalTitel">🚨 Chef kommt!</h2>
+
+    <p class="chef-modal-intro">
+      Wähle aus, wer die Halle betreten hat.
+      Du kannst mehrere Personen gleichzeitig markieren.
+    </p>
+
+    <h3>1. Wer ist in die Halle gekommen?</h3>
+
+    <div class="chef-choice-list" id="personenAuswahl">
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Köchl">
+        Köchl
+      </label>
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Lieber">
+        Lieber
+      </label>
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Ladurner">
+        Ladurner
+      </label>
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Türmer">
+        Türmer
+      </label>
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Rammel">
+        Rammel
+      </label>
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Besuch">
+        Besuch
+      </label>
+
+      <label class="chef-choice">
+        <input type="checkbox" value="Auditoren">
+        Auditoren
+      </label>
+
+    </div>
+
+    <h3>2. Welche Kollegen sollen die Meldung erhalten?</h3>
+
+    <div class="recipient-info">
+      <strong>Deine Empfängerliste</strong><br><br>
+
+      Hier erscheinen später alle registrierten Mitarbeiter.
+      Du kannst einzelne oder mehrere Kollegen auswählen.
+
+      <br><br>
+
+      Die Kollegen, mit denen du am häufigsten zusammenarbeitest,
+      werden automatisch ganz oben angezeigt.
+
+      <br><br>
+
+      <strong>Wichtig:</strong>
+      Es wird niemals automatisch an alle Mitarbeiter gesendet.
+      Nur die von dir ausgewählten Kollegen erhalten die Meldung.
+    </div>
+
+    <div class="chef-modal-actions">
+
+      <button class="chef-cancel"
+              type="button"
+              onclick="chefKommtSchliessen()">
+        Abbrechen
+      </button>
+
+      <button class="chef-next"
+              type="button"
+              onclick="chefKommtWeiter()">
+        Weiter
+      </button>
+
+    </div>
+
+    <p class="chef-modal-note">
+      Die Empfängerliste wird später mit den echten Mitarbeiterkonten
+      verbunden. Diese Vorschau versendet noch keine Nachrichten.
+    </p>
+
+  </div>
+</div>
+
 <script>
 function chefKommt() {
-  alert("Chef kommt wird noch eingerichtet.");
+  document.getElementById("chefKommtModal").classList.add("open");
 }
+
+function chefKommtSchliessen() {
+  document.getElementById("chefKommtModal").classList.remove("open");
+}
+
+function chefKommtWeiter() {
+  const ausgewaehlt = Array.from(
+    document.querySelectorAll('#personenAuswahl input:checked')
+  ).map(function(element) {
+    return element.value;
+  });
+
+  if (ausgewaehlt.length === 0) {
+    alert("Bitte wähle zuerst aus, wer die Halle betreten hat.");
+    return;
+  }
+
+  alert(
+    "Ausgewählt: " + ausgewaehlt.join(", ") +
+    "\n\nDie Auswahl funktioniert bereits. " +
+    "Im nächsten Schritt verbinden wir die Empfängerliste " +
+    "mit den registrierten Mitarbeitern. " +
+    "Es wurde noch keine Nachricht versendet."
+  );
+}
+
+document.getElementById("chefKommtModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    chefKommtSchliessen();
+  }
+});
 
 function chefWeg() {
   alert("Chef ist weg wird noch eingerichtet.");
