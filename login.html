@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06152e">
+
+  <title>Anmeldung – Philips Buschfunk</title>
+
+  <link rel="icon" type="image/png" href="app_icoon.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #020b19;
+      color: white;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      border: 1px solid #087ab0;
+      border-radius: 18px;
+      background: #091c32;
+      box-shadow: 0 0 20px #00bfff33;
+    }
+
+    .banner {
+      display: block;
+      width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #22dfff;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    p {
+      color: #c4d6e6;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #087ab0;
+      border-radius: 9px;
+      background: #020b19;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #087ab0;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #102b46;
+      color: #c4d6e6;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    a {
+      display: block;
+      margin-top: 20px;
+      color: #22dfff;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-box">
+
+    <img
+      class="banner"
+      src="titelbild.png"
+      alt="Philips Buschfunk"
+    >
+
+    <h1>Mitarbeiter-Anmeldung</h1>
+
+    <p>
+      Willkommen beim Philips Buschfunk!
+    </p>
+
+    <form onsubmit="anmeldung(event)">
+
+      <label for="benutzer">Benutzername</label>
+
+      <input
+        type="text"
+        id="benutzer"
+        placeholder="Dein Benutzername"
+        autocomplete="username"
+        required
+      >
+
+      <label for="passwort">Passwort</label>
+
+      <input
+        type="password"
+        id="passwort"
+        placeholder="Dein Passwort"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit">
+        Anmelden
+      </button>
+
+    </form>
+
+    <div class="notice">
+      Die sichere Anmeldung wird im nächsten Schritt
+      mit unserem Backend verbunden.
+      Diese Vorschau prüft noch keine Zugangsdaten.
+    </div>
+
+    <a href="index.html">
+      Zurück zur Startseite
+    </a>
+
+  </main>
+
+  <script>
+    function anmeldung(event) {
+      event.preventDefault();
+
+      alert(
+        "Die Anmeldung ist noch nicht freigeschaltet. " +
+        "Sie wird später mit dem sicheren Zugangssystem verbunden."
+      );
+    }
+  </script>
+
+</body>
+</html>
