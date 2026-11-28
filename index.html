@@ -9,6 +9,7 @@
 <title>Philips Buschfunk</title>
 
 <link rel="icon" type="image/png" href="app_icoon.png">
+<link rel="manifest" href="manifest.json">
 
 <style>
 * {
@@ -91,6 +92,18 @@ header {
   line-height: 1.5;
 }
 
+.login-link {
+  display: block;
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #087ab0;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+}
+
 .footer {
   margin: 20px 0 10px;
   text-align: center;
@@ -114,31 +127,26 @@ header {
 
 <div class="buttons">
 
-  <!-- Chef kommt -->
   <button class="button" onclick="chefKommt()">
     <img src="chef_in_der_halle.png"
          alt="Chef in der Halle">
   </button>
 
-  <!-- Chef ist weg -->
   <button class="button" onclick="chefWeg()">
     <img src="chef_ist_weg.png"
          alt="Chef ist wieder weg">
   </button>
 
-  <!-- Kaffeepause -->
   <button class="button" onclick="pause('Kaffeepause')">
     <img src="kaffeepause.png"
          alt="Kaffeepause">
   </button>
 
-  <!-- Rauchpause -->
   <button class="button" onclick="pause('Rauchpause')">
     <img src="rauchpause.png"
          alt="Rauchpause">
   </button>
 
-  <!-- Spiele -->
   <button class="button games" onclick="spiele()">
     <img src="spiele.png"
          alt="Spiele">
@@ -147,12 +155,17 @@ header {
 </div>
 
 <section class="employee-section">
-  <h2>👥 Mitarbeiter in der Firma</h2>
+  <h2>👥 Mitarbeiter im Philips Buschfunk</h2>
 
   <p>
-    Hier werden später alle Kollegen angezeigt,
-    die aktuell im Firmen-WLAN angemeldet sind.
+    Hier entsteht die gemeinsame Mitarbeiterliste.
+    Du kannst später auswählen, welche Kollegen
+    deine Nachrichten und Einladungen erhalten.
   </p>
+
+  <a class="login-link" href="login.html">
+    Mitarbeiter-Anmeldung
+  </a>
 </section>
 
 </main>
@@ -161,24 +174,24 @@ header {
   Philips Buschfunk · Sag Bescheid, dass wir alle wissen
 </div>
 
-<script>
+<script src="app.js"></script>
 
+<script>
 function chefKommt() {
-  alert("Vorschau: Chef ist in der Halle!");
+  alert("Die Funktion Chef kommt wird noch eingerichtet.");
 }
 
 function chefWeg() {
-  alert("Vorschau: Chef hat die Halle verlassen!");
+  alert("Die Funktion Chef ist weg wird noch eingerichtet.");
 }
 
 function pause(art) {
-  alert(art + ": Die Einladung wird später eingerichtet.");
+  alert(art + " wird noch eingerichtet.");
 }
 
 function spiele() {
-  alert("Die Spiele kommen in einer späteren Version!");
+  alert("Der Spielebereich wird noch eingerichtet.");
 }
-
 </script>
 
 </body>
