@@ -72,7 +72,6 @@ header {
   object-fit: contain;
 }
 
-/* Spielebutton kompakter und mittig */
 .games {
   grid-column: 1 / -1;
   width: 68%;
@@ -112,6 +111,98 @@ header {
   font-weight: bold;
 }
 
+/* Statusbuttons */
+.status-section {
+  margin-top: 18px;
+}
+
+.status-title {
+  margin: 0 0 10px;
+  color: #22dfff;
+  font-size: 17px;
+  text-align: center;
+}
+
+.status-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 10px 0;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  transition: filter .2s ease, opacity .2s ease;
+}
+
+.status-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.status-button.active {
+  filter: brightness(1.12) saturate(1.12);
+  opacity: 1;
+  box-shadow: 0 0 16px rgba(34, 223, 255, .3);
+}
+
+.status-button.inactive {
+  filter: brightness(.42) saturate(.65);
+  opacity: .8;
+}
+
+/* Runder Platz für das Profilbild */
+.profile-circle {
+  position: absolute;
+  top: 50%;
+  right: 5.5%;
+  width: 17%;
+  aspect-ratio: 1 / 1;
+  transform: translateY(-50%);
+  border: 3px solid white;
+  border-radius: 50%;
+  background: rgba(2, 11, 25, .3);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-circle img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-circle.has-photo img {
+  display: block;
+}
+
+/* Profilbild auswählen */
+.photo-area {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.photo-label {
+  display: inline-block;
+  padding: 10px 15px;
+  border: 1px solid #087ab0;
+  border-radius: 10px;
+  background: #091c32;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#profileUpload {
+  display: none;
+}
+
 .footer {
   margin: 15px 0 8px;
   text-align: center;
@@ -131,6 +222,7 @@ header {
 </header>
 
 <main>
+
 <div class="buttons">
 
   <button class="button" onclick="chefKommt()">
@@ -173,6 +265,51 @@ header {
     Mitarbeiter-Anmeldung
   </a>
 </section>
+
+<section class="status-section">
+  <h2 class="status-title">Mein Status</h2>
+
+  <button id="angemeldetButton"
+          class="status-button"
+          type="button"
+          onclick="setStatus('angemeldet')">
+
+    <img class="status-art"
+         src="angemeldet.png"
+         alt="ANGEMELDET">
+
+    <span class="profile-circle" id="angemeldetProfil">
+      <img id="angemeldetFoto" alt="Profilbild">
+    </span>
+  </button>
+
+  <button id="abgemeldetButton"
+          class="status-button"
+          type="button"
+          onclick="setStatus('abgemeldet')">
+
+    <img class="status-art"
+         src="abgemeldet.png"
+         alt="ABGEMELDET">
+
+    <span class="profile-circle" id="abgemeldetProfil">
+      <img id="abgemeldetFoto" alt="Profilbild">
+    </span>
+  </button>
+
+  <div class="photo-area">
+    <label class="photo-label" for="profileUpload">
+      📷 Profilbild auswählen
+    </label>
+
+    <input
+      type="file"
+      id="profileUpload"
+      accept="image/*"
+      onchange="profilbildLaden(event)">
+  </div>
+</section>
+
 </main>
 
 <div class="footer">
@@ -197,6 +334,91 @@ function pause(art) {
 function spiele() {
   alert("Der Spielebereich wird noch eingerichtet.");
 }
+
+/* Status speichern und umschalten */
+function setStatus(status) {
+  localStorage.setItem("buschfunkStatus", status);
+  statusAnzeigen();
+}
+
+/* Status und Profilbild anzeigen */
+function statusAnzeigen() {
+  const status =
+    localStorage.getItem("buschfunkStatus") || "angemeldet";
+
+  const foto = localStorage.getItem("buschfunkProfilbild");
+
+  const angemeldet =
+    status === "angemeldet";
+
+  const angemeldetButton =
+    document.getElementById("angemeldetButton");
+
+  const abgemeldetButton =
+    document.getElementById("abgemeldetButton");
+
+  angemeldetButton.classList.toggle("active", angemeldet);
+  angemeldetButton.classList.toggle("inactive", !angemeldet);
+
+  abgemeldetButton.classList.toggle("active", !angemeldet);
+  abgemeldetButton.classList.toggle("inactive", angemeldet);
+
+  const angemeldetKreis =
+    document.getElementById("angemeldetProfil");
+
+  const abgemeldetKreis =
+    document.getElementById("abgemeldetProfil");
+
+  const angemeldetFoto =
+    document.getElementById("angemeldetFoto");
+
+  const abgemeldetFoto =
+    document.getElementById("abgemeldetFoto");
+
+  angemeldetKreis.classList.remove("has-photo");
+  abgemeldetKreis.classList.remove("has-photo");
+
+  angemeldetFoto.removeAttribute("src");
+  abgemeldetFoto.removeAttribute("src");
+
+  if (foto) {
+    if (angemeldet) {
+      angemeldetFoto.src = foto;
+      angemeldetKreis.classList.add("has-photo");
+    } else {
+      abgemeldetFoto.src = foto;
+      abgemeldetKreis.classList.add("has-photo");
+    }
+  }
+}
+
+/* Profilbild vom Handy laden */
+function profilbildLaden(event) {
+  const datei = event.target.files[0];
+
+  if (!datei) return;
+
+  if (!datei.type.startsWith("image/")) {
+    alert("Bitte wähle ein Bild aus.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    localStorage.setItem(
+      "buschfunkProfilbild",
+      e.target.result
+    );
+
+    statusAnzeigen();
+  };
+
+  reader.readAsDataURL(datei);
+}
+
+/* Beim Öffnen der App gespeicherten Status laden */
+statusAnzeigen();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
