@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06152e">
-  <title>Mitarbeiter-Anmeldung – Philips Buschfunk</title>
+  <title>Anmeldung – Philips Buschfunk</title>
   <link rel="icon" type="image/png" href="app_icoon.png">
 
   <style>
@@ -61,8 +61,7 @@
       margin-bottom: 7px;
     }
 
-    input[type="text"],
-    input[type="password"] {
+    input {
       width: 100%;
       padding: 13px;
       border: 1px solid #087ab0;
@@ -76,28 +75,6 @@
       outline: 2px solid #22dfff;
     }
 
-    .photo-area {
-      text-align: center;
-      margin-top: 18px;
-    }
-
-    .photo-preview {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 12px;
-      border: 2px solid #22dfff;
-      background: #102b46;
-    }
-
-    input[type="file"] {
-      width: 100%;
-      color: #c4d6e6;
-      font-size: 14px;
-    }
-
     button {
       width: 100%;
       margin-top: 22px;
@@ -108,26 +85,49 @@
       color: white;
       font-size: 17px;
       font-weight: bold;
+      cursor: pointer;
     }
 
-    button:active {
-      background: #0a91ce;
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
     }
 
-    .notice {
-      margin-top: 20px;
+    .meldung {
+      display: none;
+      margin-top: 16px;
       padding: 12px;
-      border-radius: 10px;
-      background: #102b46;
-      color: #c4d6e6;
-      font-size: 13px;
+      border-radius: 9px;
       line-height: 1.5;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .fehler {
+      display: block;
+      background: #4a1720;
+      color: #ffd5d9;
+      border: 1px solid #a83242;
+    }
+
+    .erfolg {
+      display: block;
+      background: #123b29;
+      color: #c8ffdc;
+      border: 1px solid #269b5b;
     }
 
     a {
       display: block;
       margin-top: 20px;
       color: #22dfff;
+      text-align: center;
+    }
+
+    .hinweis {
+      margin-top: 18px;
+      color: #91aabd;
+      font-size: 12px;
       text-align: center;
     }
   </style>
@@ -145,26 +145,18 @@
     <h1>Mitarbeiter-Anmeldung</h1>
 
     <p>
-      Lege dein Mitarbeiterprofil für den Philips Buschfunk an.
+      Willkommen beim Philips Buschfunk.
+      Bitte melde dich mit deinen Zugangsdaten an.
     </p>
 
-    <form onsubmit="anmeldung(event)">
+    <form id="loginForm">
 
-      <label for="vorname">Vorname</label>
+      <label for="email">E-Mail-Adresse</label>
       <input
-        type="text"
-        id="vorname"
-        placeholder="Dein Vorname"
-        autocomplete="given-name"
-        required
-      >
-
-      <label for="nachname">Nachname</label>
-      <input
-        type="text"
-        id="nachname"
-        placeholder="Dein Nachname"
-        autocomplete="family-name"
+        type="email"
+        id="email"
+        placeholder="Deine E-Mail-Adresse"
+        autocomplete="username"
         required
       >
 
@@ -172,58 +164,22 @@
       <input
         type="password"
         id="passwort"
-        placeholder="Mindestens 8 Zeichen"
-        autocomplete="new-password"
-        minlength="8"
+        placeholder="Dein Passwort"
+        autocomplete="current-password"
         required
       >
 
-      <label for="passwortWiederholen">
-        Passwort wiederholen
-      </label>
-      <input
-        type="password"
-        id="passwortWiederholen"
-        placeholder="Passwort erneut eingeben"
-        autocomplete="new-password"
-        minlength="8"
-        required
-      >
-
-      <div class="photo-area">
-
-        <label for="profilbild">
-          Profilbild hinzufügen (freiwillig)
-        </label>
-
-        <img
-          id="fotoVorschau"
-          class="photo-preview"
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%23102b46'/%3E%3Ccircle cx='60' cy='43' r='22' fill='%2389a8bd'/%3E%3Cpath d='M18 112c3-26 20-39 42-39s39 13 42 39' fill='%2389a8bd'/%3E%3C/svg%3E"
-          alt="Profilbild-Vorschau"
-        >
-
-        <input
-          type="file"
-          id="profilbild"
-          accept="image/*"
-          capture="user"
-          onchange="bildVorschau(event)"
-        >
-
-      </div>
-
-      <button type="submit">
-        Profil anlegen
+      <button type="submit" id="loginButton">
+        Anmelden
       </button>
 
     </form>
 
-    <div class="notice">
-      Dies ist zunächst die vorbereitete Anmeldemaske.
-      Ein echtes Mitarbeiterkonto wird erst angelegt,
-      wenn wir das sichere Zugangssystem verbinden.
-      Dein Passwort wird in dieser Vorschau nicht gespeichert.
+    <div id="meldung" class="meldung" role="status"></div>
+
+    <div class="hinweis">
+      Deine Zugangsdaten werden sicher über
+      die Supabase-Anmeldefunktion geprüft.
     </div>
 
     <a href="index.html">
@@ -233,64 +189,115 @@
   </main>
 
   <script>
-    let ausgewaehltesProfilbild = "";
+    const SUPABASE_LOGIN_URL =
+      "https://bgroizekhaissexnnnbhb.supabase.co/functions/v1/smooth-function";
 
-    function bildVorschau(event) {
-      const datei = event.target.files &&
-                    event.target.files[0];
+    const formular = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const meldung = document.getElementById("meldung");
 
-      if (!datei) return;
-
-      if (!datei.type.startsWith("image/")) {
-        alert("Bitte wähle eine Bilddatei aus.");
-        event.target.value = "";
-        return;
-      }
-
-      const reader = new FileReader();
-
-      reader.onload = function(e) {
-        ausgewaehltesProfilbild = e.target.result;
-
-        document.getElementById("fotoVorschau").src =
-          ausgewaehltesProfilbild;
-      };
-
-      reader.readAsDataURL(datei);
+    function zeigeMeldung(text, typ) {
+      meldung.textContent = text;
+      meldung.className = "meldung " + typ;
     }
 
-    function anmeldung(event) {
+    formular.addEventListener("submit", async function(event) {
       event.preventDefault();
 
-      const vorname =
-        document.getElementById("vorname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const passwort = document.getElementById("passwort").value;
 
-      const nachname =
-        document.getElementById("nachname").value.trim();
-
-      const passwort =
-        document.getElementById("passwort").value;
-
-      const wiederholung =
-        document.getElementById("passwortWiederholen").value;
-
-      if (passwort !== wiederholung) {
-        alert("Die beiden Passwörter stimmen nicht überein.");
+      if (!email || !passwort) {
+        zeigeMeldung(
+          "Bitte gib E-Mail-Adresse und Passwort ein.",
+          "fehler"
+        );
         return;
       }
 
-      if (passwort.length < 8) {
-        alert("Das Passwort muss mindestens 8 Zeichen lang sein.");
-        return;
-      }
+      button.disabled = true;
+      button.textContent = "Anmeldung läuft ...";
+      meldung.className = "meldung";
 
-      alert(
-        "Danke, " + vorname + " " + nachname +
-        "! Die Anmeldemaske ist vorbereitet. " +
-        "Das echte Mitarbeiterkonto wird im nächsten Schritt " +
-        "mit dem sicheren Zugangssystem angelegt."
-      );
-    }
+      try {
+        const antwort = await fetch(SUPABASE_LOGIN_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: email,
+            passwort: passwort
+          })
+        });
+
+        const daten = await antwort.json();
+
+        if (!antwort.ok || !daten.erfolgreich) {
+          throw new Error(
+            daten.fehler || "Die Anmeldung ist fehlgeschlagen."
+          );
+        }
+
+        if (
+          !daten.session ||
+          !daten.session.access_token ||
+          !daten.session.refresh_token ||
+          !daten.mitarbeiter
+        ) {
+          throw new Error(
+            "Die Antwort des Anmeldesystems ist unvollständig."
+          );
+        }
+
+        localStorage.setItem(
+          "buschfunkAccessToken",
+          daten.session.access_token
+        );
+
+        localStorage.setItem(
+          "buschfunkRefreshToken",
+          daten.session.refresh_token
+        );
+
+        localStorage.setItem(
+          "buschfunkMitarbeiter",
+          JSON.stringify(daten.mitarbeiter)
+        );
+
+        localStorage.setItem(
+          "buschfunkAngemeldet",
+          "true"
+        );
+
+        zeigeMeldung(
+          "Willkommen " +
+          daten.mitarbeiter.vorname +
+          " " +
+          daten.mitarbeiter.nachname +
+          "! Anmeldung erfolgreich.",
+          "erfolg"
+        );
+
+        button.textContent = "Erfolgreich angemeldet";
+
+        setTimeout(function() {
+          window.location.href = "index.html";
+        }, 1200);
+
+      } catch (fehler) {
+        console.error("Anmeldefehler:", fehler);
+
+        zeigeMeldung(
+          fehler.message ||
+          "Verbindung fehlgeschlagen. Bitte versuche es erneut.",
+          "fehler"
+        );
+
+        button.disabled = false;
+        button.textContent = "Anmelden";
+      }
+    });
   </script>
 
 </body>
