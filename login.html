@@ -151,12 +151,23 @@
 
     <form id="loginForm">
 
-      <label for="email">E-Mail-Adresse</label>
+      <label for="vorname">Vorname</label>
       <input
-        type="email"
-        id="email"
-        placeholder="Deine E-Mail-Adresse"
-        autocomplete="username"
+        type="text"
+        id="vorname"
+        placeholder="Dein Vorname"
+        autocomplete="given-name"
+        maxlength="60"
+        required
+      >
+
+      <label for="nachname">Nachname</label>
+      <input
+        type="text"
+        id="nachname"
+        placeholder="Dein Nachname"
+        autocomplete="family-name"
+        maxlength="60"
         required
       >
 
@@ -178,8 +189,8 @@
     <div id="meldung" class="meldung" role="status"></div>
 
     <div class="hinweis">
-      Deine Zugangsdaten werden sicher über
-      die Supabase-Anmeldefunktion geprüft.
+      Deine Anmeldung wird sicher über
+      den Philips Buschfunk geprüft.
     </div>
 
     <a href="index.html">
@@ -190,7 +201,7 @@
 
   <script>
     const SUPABASE_LOGIN_URL =
-      "https://bgroizekhaissexnnnbhb.supabase.co/functions/v1/smooth-handler";
+      "https://bgroizekhaissexnnnbhb.supabase.co/functions/v1/mitarbeiter-login";
 
     const formular = document.getElementById("loginForm");
     const button = document.getElementById("loginButton");
@@ -204,12 +215,18 @@
     formular.addEventListener("submit", async function(event) {
       event.preventDefault();
 
-      const email = document.getElementById("email").value.trim();
-      const passwort = document.getElementById("passwort").value;
+      const vorname =
+        document.getElementById("vorname").value.trim();
 
-      if (!email || !passwort) {
+      const nachname =
+        document.getElementById("nachname").value.trim();
+
+      const passwort =
+        document.getElementById("passwort").value;
+
+      if (!vorname || !nachname || !passwort) {
         zeigeMeldung(
-          "Bitte gib E-Mail-Adresse und Passwort ein.",
+          "Bitte Vorname, Nachname und Passwort eingeben.",
           "fehler"
         );
         return;
@@ -226,7 +243,8 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            email: email,
+            vorname: vorname,
+            nachname: nachname,
             passwort: passwort
           })
         });
@@ -235,7 +253,7 @@
 
         if (!antwort.ok || !daten.erfolgreich) {
           throw new Error(
-            daten.fehler || "Die Anmeldung ist fehlgeschlagen."
+            daten.error || "Die Anmeldung ist fehlgeschlagen."
           );
         }
 
