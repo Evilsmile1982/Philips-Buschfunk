@@ -75,6 +75,40 @@
       outline: 2px solid #22dfff;
     }
 
+    /* Passwortfeld mit Augen-Symbol */
+    .passwort-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .passwort-container input {
+      padding-right: 55px;
+    }
+
+    .passwort-toggle {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45px;
+      height: 45px;
+      margin: 0;
+      padding: 5px;
+      border: none;
+      background: transparent;
+      color: #22dfff;
+      font-size: 23px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .passwort-toggle:focus {
+      outline: 2px solid #22dfff;
+      border-radius: 8px;
+    }
+
     button {
       width: 100%;
       margin-top: 22px;
@@ -172,13 +206,25 @@
       >
 
       <label for="passwort">Passwort</label>
-      <input
-        type="password"
-        id="passwort"
-        placeholder="Dein Passwort"
-        autocomplete="current-password"
-        required
-      >
+
+      <div class="passwort-container">
+        <input
+          type="password"
+          id="passwort"
+          placeholder="Dein Passwort"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          class="passwort-toggle"
+          id="passwortToggle"
+          aria-label="Passwort anzeigen"
+          aria-pressed="false"
+          title="Passwort anzeigen"
+        >👁️</button>
+      </div>
 
       <button type="submit" id="loginButton">
         Anmelden
@@ -206,6 +252,29 @@
     const formular = document.getElementById("loginForm");
     const button = document.getElementById("loginButton");
     const meldung = document.getElementById("meldung");
+
+    // Passwort ein- und ausblenden
+    const passwortFeld = document.getElementById("passwort");
+    const passwortToggle = document.getElementById("passwortToggle");
+
+    passwortToggle.addEventListener("click", function() {
+
+      if (passwortFeld.type === "password") {
+        passwortFeld.type = "text";
+        passwortToggle.textContent = "🙈";
+        passwortToggle.setAttribute("aria-label", "Passwort verbergen");
+        passwortToggle.setAttribute("aria-pressed", "true");
+        passwortToggle.title = "Passwort verbergen";
+
+      } else {
+        passwortFeld.type = "password";
+        passwortToggle.textContent = "👁️";
+        passwortToggle.setAttribute("aria-label", "Passwort anzeigen");
+        passwortToggle.setAttribute("aria-pressed", "false");
+        passwortToggle.title = "Passwort anzeigen";
+      }
+
+    });
 
     function zeigeMeldung(text, typ) {
       meldung.textContent = text;
